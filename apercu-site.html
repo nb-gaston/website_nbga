@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aperçu — Site personnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F3A;
+    --blue:#1E4C8A;
+    --blue-steel:#3D6A96;
+    --blue-mist:#DCE4EE;
+    --garnet:#7A2331;
+    --white:#FFFFFF;
+    --grey:#F4F6F9;
+    --line:#DDE3EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--navy);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Fraunces',serif;
+    font-weight:400;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* fil conducteur — signature: a thread that runs the length of the page */
+  .thread{
+    position:absolute;
+    left:24px;
+    top:0;
+    bottom:0;
+    width:1px;
+    background:linear-gradient(to bottom, var(--navy) 0%, var(--blue) 45%, var(--garnet) 100%);
+    opacity:0.25;
+    z-index:1;
+  }
+  @media (max-width:700px){ .thread{ left:14px; } }
+
+  header{
+    position:sticky; top:0; z-index:10;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    padding:18px 40px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:13px; letter-spacing:0.04em; text-transform:uppercase;
+  }
+  header .brand{ font-family:'Fraunces',serif; font-size:15px; text-transform:none; letter-spacing:0; }
+  nav{ display:flex; gap:28px; }
+  nav a{ opacity:0.75; transition:opacity .2s; }
+  nav a:hover{ opacity:1; border-bottom:1px solid var(--garnet); padding-bottom:4px; }
+  @media (max-width:900px){ nav{ display:none; } }
+
+  .hero{
+    position:relative;
+    height:82vh; min-height:520px;
+    display:flex; align-items:flex-end;
+    background:
+      linear-gradient(to top, rgba(11,31,58,0.72) 0%, rgba(11,31,58,0.15) 55%, rgba(11,31,58,0.05) 100%),
+      repeating-linear-gradient(135deg, #dfe3e8 0px, #dfe3e8 2px, #eceef1 2px, #eceef1 40px);
+  }
+  .hero::after{
+    content:"Photographie plein cadre — scène réelle (rencontre / territoire)";
+    position:absolute; top:16px; right:16px;
+    font-size:10px; letter-spacing:.05em; text-transform:uppercase;
+    color:#8b8f96; background:rgba(255,255,255,.85); padding:4px 8px; border-radius:2px;
+  }
+  .hero-inner{ position:relative; padding:0 40px 64px; max-width:760px; color:var(--white); }
+  .hero-inner p.eyebrow{ font-size:12px; letter-spacing:.12em; text-transform:uppercase; opacity:.75; margin-bottom:18px; }
+  .hero-inner h1{ font-size:clamp(28px,4vw,44px); line-height:1.25; font-weight:300; }
+
+  section{ padding:88px 40px; position:relative; }
+  .narrow{ max-width:640px; margin:0 auto; text-align:center; }
+  .narrow p{ font-size:19px; line-height:1.75; font-weight:300; }
+
+  .rule{ width:36px; height:1px; background:var(--garnet); margin:0 auto 28px; }
+
+  .universes{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+    max-width:1040px; margin:0 auto;
+  }
+  @media (max-width:800px){ .universes{ grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .universes{ grid-template-columns:1fr;} }
+  .universe{
+    background:var(--white); padding:40px 28px; transition:background .25s;
+  }
+  .universe:hover{ background:var(--blue-mist); }
+  .universe .num{ font-size:11px; color:var(--blue-steel); letter-spacing:.08em; margin-bottom:14px; display:block; }
+  .universe h3{ font-size:18px; font-weight:400; margin-bottom:10px; }
+  .universe p{ font-size:14px; line-height:1.6; color:#4a5163; font-weight:300; }
+
+  .bg-grey{ background:var(--grey); }
+
+  .work-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:32px;
+    max-width:1100px; margin:0 auto;
+  }
+  @media (max-width:800px){ .work-grid{ grid-template-columns:1fr; } }
+  .work-card .thumb{
+    height:180px;
+    background:repeating-linear-gradient(135deg, #e6e9ee 0px, #e6e9ee 2px, #f4f5f7 2px, #f4f5f7 40px);
+    margin-bottom:16px; position:relative;
+  }
+  .work-card .thumb span{
+    position:absolute; bottom:8px; left:8px; font-size:9px; letter-spacing:.05em;
+    text-transform:uppercase; color:#8b8f96; background:rgba(255,255,255,.85); padding:3px 6px;
+  }
+  .work-card h4{ font-family:'Fraunces',serif; font-weight:400; font-size:17px; margin-bottom:8px; }
+  .work-card p{ font-size:13.5px; line-height:1.6; color:#4a5163; font-weight:300; }
+
+  .section-head{ text-align:center; margin-bottom:56px; }
+  .section-head .eyebrow{ font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--blue-steel); margin-bottom:14px; }
+  .section-head h2{ font-size:30px; font-weight:400; }
+
+  .timeline{ max-width:760px; margin:0 auto; position:relative; padding-left:32px; }
+  .timeline::before{ content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--line); }
+  .tl-item{ position:relative; padding-bottom:40px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-32px; top:4px; width:9px; height:9px; border-radius:50%;
+    background:var(--white); border:1.5px solid var(--blue-steel);
+  }
+  .tl-item .year{ font-size:12px; letter-spacing:.06em; color:var(--blue); margin-bottom:6px; display:block; }
+  .tl-item h4{ font-family:'Fraunces',serif; font-weight:400; font-size:17px; margin-bottom:8px; }
+  .tl-item p{ font-size:14px; line-height:1.65; color:#4a5163; font-weight:300; }
+
+  .orgs{ display:grid; grid-template-columns:1fr 1fr; gap:56px; max-width:900px; margin:0 auto; }
+  @media (max-width:700px){ .orgs{ grid-template-columns:1fr; gap:40px; } }
+  .orgs h3{ font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--blue-steel); font-weight:500; margin-bottom:20px; font-family:'Inter',sans-serif; }
+  .orgs ul{ list-style:none; }
+  .orgs li{ font-size:15px; padding:12px 0; border-bottom:1px solid var(--line); font-weight:300; }
+  .orgs li b{ font-weight:500; }
+
+  .cta-link{ display:inline-block; margin-top:36px; font-size:13px; letter-spacing:.04em; border-bottom:1px solid var(--blue-steel); padding-bottom:3px; }
+
+  footer{
+    background:var(--navy); color:var(--white); padding:56px 40px 36px;
+    text-align:center;
+  }
+  footer .brand{ font-family:'Fraunces',serif; font-size:18px; margin-bottom:10px; }
+  footer p{ font-size:13px; opacity:.6; font-weight:300; margin-bottom:22px; }
+  footer .links{ font-size:13px; letter-spacing:.03em; }
+  footer .links a{ margin:0 10px; opacity:.85; }
+  footer .links a:hover{ opacity:1; text-decoration:underline; }
+
+  .note{
+    text-align:center; font-size:11px; color:#9aa0aa; padding:14px 20px;
+    background:#fafafa; border-bottom:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<div class="note">Aperçu de style — les zones hachurées indiquent l'emplacement de vos futures photographies</div>
+<div class="thread"></div>
+
+<header>
+  <div class="brand">Nathanaëlle-Bivia Gaston Andoniaina</div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">À propos</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#organisations">Organisations</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="accueil" style="padding:0;">
+  <div class="hero-inner">
+    <p class="eyebrow">Coordination de projets — partenariats — coopération</p>
+    <h1>Des projets qui avancent quand les bonnes personnes se rencontrent.</h1>
+  </div>
+</section>
+
+<section class="narrow" id="apropos">
+  <div class="rule"></div>
+  <p>De la coordination de programmes scientifiques à la structuration de partenariats internationaux, en passant par l'accompagnement d'initiatives associatives, un fil conducteur traverse ces réalisations : faire dialoguer des acteurs qui ne se croisent pas toujours — institutions, chercheurs, ministères, partenaires techniques — pour transformer une intention commune en résultat concret.</p>
+</section>
+
+<section class="bg-grey">
+  <div class="section-head">
+    <div class="eyebrow">Réalisations</div>
+    <h2>Six univers d'action</h2>
+  </div>
+  <div class="universes">
+    <div class="universe"><span class="num">01</span><h3>Événements &amp; rencontres</h3><p>Conception, coordination et valorisation de conférences et rencontres favorisant les échanges entre institutions, chercheurs et acteurs engagés.</p></div>
+    <div class="universe"><span class="num">02</span><h3>Communication &amp; rayonnement</h3><p>Stratégies de communication, identités visuelles et supports éditoriaux au service de la visibilité des projets.</p></div>
+    <div class="universe"><span class="num">03</span><h3>Projets &amp; programmes</h3><p>Pilotage de projets réunissant des partenaires variés, structuration et suivi opérationnel.</p></div>
+    <div class="universe"><span class="num">04</span><h3>Prises de parole</h3><p>Conférences, tables rondes, programmes de mentorat et interventions publiques.</p></div>
+    <div class="universe"><span class="num">05</span><h3>Engagement associatif</h3><p>Développement d'initiatives associatives, animation de réseaux, projets d'intérêt collectif.</p></div>
+    <div class="universe"><span class="num">06</span><h3>Partenariats &amp; coopérations</h3><p>Collaborations entre institutions, associations et chercheurs pour des synergies durables.</p></div>
+  </div>
+</section>
+
+<section id="realisations">
+  <div class="section-head">
+    <div class="eyebrow">Sélection</div>
+    <h2>Trois réalisations</h2>
+  </div>
+  <div class="work-grid">
+    <div class="work-card">
+      <div class="thumb"><span>Photo — Polynésie française</span></div>
+      <h4>Un programme scientifique en Polynésie française</h4>
+      <p>Pilotage d'un programme scientifique transverse, en dialogue avec plusieurs institutions.</p>
+    </div>
+    <div class="work-card">
+      <div class="thumb"><span>Photo — consortium européen</span></div>
+      <h4>Coopération énergétique entre six pays</h4>
+      <p>Représentation et coordination au sein d'un consortium européen sur l'efficacité énergétique des territoires.</p>
+    </div>
+    <div class="work-card">
+      <div class="thumb"><span>Photo — stratégie eau Outre-mer</span></div>
+      <h4>Une stratégie eau et assainissement Outre-mer</h4>
+      <p>Conception d'indicateurs et d'une stratégie de contrôle en lien avec plusieurs ministères.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-grey" id="parcours">
+  <div class="section-head">
+    <div class="eyebrow">Parcours</div>
+    <h2>Six tournants</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <span class="year">Depuis 2025</span>
+      <h4>CNRS — Chargée de suivi de projets scientifiques et d'actions transverses</h4>
+      <p style="font-style:italic;color:#7b8296;margin-bottom:8px;">Mission pour les Initiatives Transverses et Interdisciplinaires</p>
+      <p>Pilotage d'un programme scientifique sur la dépollution des sols en Polynésie française, en coordination avec le Haut-Commissariat et le gouvernement local. Coordination des appels à projets de la feuille de route Outre-mer. Co-pilotage de l'Année de la Santé 2026-2027, action conjointe CNRS, MESRE et MENJ. Organisation de colloques scientifiques.</p>
+    </div>
+    <div class="tl-item">
+      <span class="year">Juin — Nov 2024</span>
+      <h4>Inserm — Chargée d'appui aux projets de recherche et aux partenariats</h4>
+      <p style="font-style:italic;color:#7b8296;margin-bottom:8px;">Délégation régionale Paris Île-de-France Centre-Est</p>
+      <p>Suivi de l'activité contractuelle de dix laboratoires de recherche. Négociation et rédaction de contrats de recherche nationaux et internationaux. Montage et reporting de projets européens.</p>
+    </div>
+    <div class="tl-item">
+      <span class="year">Oct 2023 — Mai 2024</span>
+      <h4>CNRS — Chargée de partenariats</h4>
+      <p style="font-style:italic;color:#7b8296;margin-bottom:8px;">Direction d'Appui aux Partenariats Publics, Partenariats Territoriaux</p>
+      <p>Pilotage d'un portefeuille d'acteurs académiques régionaux, dans le cadre du PIA et de France 2030. Négociations pour le renouvellement de conventions de site avec les acteurs de l'enseignement supérieur. Référente communication de la direction.</p>
+    </div>
+    <div class="tl-item">
+      <span class="year">Nov 2022 — Août 2023</span>
+      <h4>Office Français de la Biodiversité — Eau &amp; assainissement Outre-mer</h4>
+      <p style="font-style:italic;color:#7b8296;margin-bottom:8px;">Direction des Outre-mer</p>
+      <p>Développement de la stratégie de contrôle du Plan Eau-DOM, avec le ministère de la Transition écologique. Évaluation financière et technique des projets du programme Solidarité Interbassins, doté de 20 millions d'euros.</p>
+    </div>
+    <div class="tl-item">
+      <span class="year">2021 — 2022</span>
+      <h4>AViTeM — Chargée de projet européen</h4>
+      <p style="font-style:italic;color:#7b8296;margin-bottom:8px;">Unité de Coopération Euro-Méditerranéenne, projet ZEROCO2 / INTERREG Europe</p>
+      <p>Coordination d'un consortium international réunissant six pays. Analyse des politiques publiques d'efficacité énergétique et rédaction d'un guide de bonnes pratiques.</p>
+    </div>
+  </div>
+</section>
+
+<section id="organisations">
+  <div class="section-head">
+    <div class="eyebrow">Organisations &amp; communautés</div>
+    <h2>Des espaces d'engagement</h2>
+  </div>
+  <div class="orgs">
+    <div>
+      <h3>Recherche &amp; coopération</h3>
+      <ul>
+        <li><b>CNRS</b> — programmes scientifiques et partenariats</li>
+        <li><b>Inserm</b> — partenariats et contrats de recherche</li>
+        <li><b>Office Français de la Biodiversité</b> — eau et assainissement Outre-mer</li>
+        <li><b>AViTeM</b> — coopération européenne et méditerranéenne</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Engagement associatif</h3>
+      <ul>
+        <li><b>Juniors pour Madagascar</b> — présidence</li>
+        <li><b>SoSciences'KM</b> — co-fondation</li>
+        <li>Réseaux jeunesse (ELIT, FORIM, YASSA…) — participation</li>
+        <li><b>Mentorat Malaika</b> — accompagnement</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="brand">Nathanaëlle-Bivia Gaston Andoniaina</div>
+  <p>Coordination de projets · mise en relation d'acteurs · valorisation de réalisations collectives</p>
+  <div class="links"><a href="#">E-mail</a> · <a href="#">LinkedIn</a></div>
+</footer>
+
+</body>
+</html>
